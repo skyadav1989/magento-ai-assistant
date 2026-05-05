@@ -120,4 +120,5 @@ If a cancellation request comes up, we will try to hold the shipment but we cann
 
 17. Are products purchased on CMI eStore comes with free installation service?
 
-All products sold on CMI eStore come with paid installatin charges 600 + GST
+All products sold on CMI eStore come with paid installatin charges 600 + GST. installation can be done with in 48 hours after delivery of the product.
+will be done within 2 days from the delivery date

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +13,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link rel="stylesheet" href="/static/styles.css">
 </head>
+
 <body>
     <div class="background-container">
         <div class="blob blob-1"></div>
@@ -22,12 +24,24 @@
         <header class="chat-header">
             <div class="header-content">
                 <div class="avatar">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><path d="M4 10h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"></path><path d="M12 22v-4"></path><path d="M8 22v-4"></path><path d="M16 22v-4"></path></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path>
+                        <path d="M4 10h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"></path>
+                        <path d="M12 22v-4"></path>
+                        <path d="M8 22v-4"></path>
+                        <path d="M16 22v-4"></path>
+                    </svg>
                 </div>
                 <div>
                     <h1>Magento Assistant</h1>
                     <p>AI-Powered Shopping</p>
                 </div>
+            </div>
+            <div class="header-actions">
+                <button id="realtimeToggle" class="mode-toggle">
+                    <span class="status-dot"></span>
+                    Realtime Voice
+                </button>
             </div>
         </header>
 
@@ -36,19 +50,34 @@
             <div class="message assistant-message">
                 <div class="message-content">
                     <p>Hi there! 👋 I'm your AI Shopping Assistant.</p>
-                    <p>I can help you search for products, compare items, and check stock availability. What are you looking for today?</p>
+                    <p>I can help you search for products, compare items, and check stock availability. What are you
+                        looking for today?</p>
                 </div>
             </div>
         </div>
 
         <form class="chat-input-area" id="chatForm">
-            <input type="text" id="userInput" placeholder="Ask about laptops, phones, or any product..." autocomplete="off">
+            <input type="text" id="userInput" placeholder="Search product..." autocomplete="off">
+            <button type="button" id="micBtn" class="mic-btn" title="Click to speak">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+            </button>
             <button type="submit" id="sendBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
             </button>
         </form>
     </div>
 
     <script src="/static/script.js"></script>
 </body>
+
 </html>

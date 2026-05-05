@@ -2,9 +2,11 @@ import os
 import uuid
 from typing import Optional
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+import json
+import asyncio
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
@@ -75,6 +77,60 @@ async def chat_endpoint(req: ChatRequest):
             "response": f"⚠️ An internal error occurred: {str(e)}",
             "thread_id": thread_id
         }
+
+@app.websocket("/ws/chat")
+async def websocket_endpoint(websocket: WebSocket):
+    await websocket.accept()
+    try:
+        while True:
+            data = await websocket.receive_text()
+            req_data = json.loads(data)
+            message = req_data.get("message")
+            thread_id = req_data.get("thread_id") or str(uuid.uuid4())
+            
+            if not os.getenv("GOOGLE_API_KEY"):
+                await websocket.send_json({
+                    "chunk": "⚠️ Error: GOOGLE_API_KEY is missing from the environment.",
+                    "thread_id": thread_id,
+                    "done": True
+                })
+                continue
+                
+            config = {"configurable": {"thread_id": thread_id}}
+            inputs = {"messages": [("user", message)]}
+            
+            try:
+                # Run the agent in a thread to avoid blocking, since agent.py uses sync .invoke()
+                state = await asyncio.to_thread(langgraph_app.invoke, inputs, config)
+                agent_response = state["messages"][-1].content
+                if not isinstance(agent_response, str):
+                    agent_response = str(agent_response)
+                
+                # Stream the response word by word for real-time UI effect and TTS buffering
+                words = agent_response.split(" ")
+                for i, word in enumerate(words):
+                    chunk = word + (" " if i < len(words) - 1 else "")
+                    await websocket.send_json({
+                        "chunk": chunk,
+                        "thread_id": thread_id,
+                        "done": False
+                    })
+                    await asyncio.sleep(0.02)  # Slight delay to stream smoothly
+                
+                # Send completion signal
+                await websocket.send_json({
+                    "chunk": "",
+                    "thread_id": thread_id,
+                    "done": True
+                })
+            except Exception as e:
+                await websocket.send_json({
+                    "chunk": f"\n⚠️ An internal error occurred: {str(e)}",
+                    "thread_id": thread_id,
+                    "done": True
+                })
+    except WebSocketDisconnect:
+        print("WebSocket client disconnected")
 
 if __name__ == "__main__":
     import uvicorn
